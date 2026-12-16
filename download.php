@@ -1,6 +1,4 @@
-
 <?php
-session_start();
 
 $databaseUrl = getenv('DATABASE_URL');
 
