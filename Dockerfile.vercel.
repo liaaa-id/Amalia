@@ -1,0 +1,16 @@
+
+FROM dunglas/frankenphp:1-php8.2
+
+RUN install-php-extensions mysqli pdo_mysql
+
+WORKDIR /app
+
+COPY . /app
+
+COPY Caddyfile /etc/frankenphp/Caddyfile
+
+RUN cp $PHP_INI_DIR/php.ini-production $PHP_INI_DIR/php.ini
+
+EXPOSE 80
+
+CMD ["frankenphp", "run", "--config", "/etc/frankenphp/Caddyfile"]
